@@ -97,7 +97,7 @@ public class RedBlackTreeApp {
         System.out.println("Роботу завершено.");
     }
 
-    /** Заповнює дерево масивом випадкових чисел; sorted – попередньо впорядкувати масив за зростанням. */
+ 
     private static void generate(RedBlackTree<Integer> tree, Scanner in, Random random, boolean sorted) {
         System.out.print("Скільки чисел згенерувати? ");
         Integer n = parse(in.nextLine());
