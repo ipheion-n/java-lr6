@@ -23,7 +23,7 @@ public class RedBlackTree<T extends Comparable<T>> {
         }
     }
 
-    private final Node nil;   // спільний чорний листок-«вартовий»
+    private final Node nil;  
     private Node root;
     private int size;
 
@@ -48,7 +48,7 @@ public class RedBlackTree<T extends Comparable<T>> {
         size = 0;
     }
 
-    // ---------------------------------------------------------------- пошук
+    
     public boolean contains(T key) {
         return find(key) != nil;
     }
@@ -65,8 +65,7 @@ public class RedBlackTree<T extends Comparable<T>> {
         return nil;
     }
 
-    // ---------------------------------------------------------------- додавання
-    /** @return false, якщо елемент уже є (дублікати не додаються) */
+   
     public boolean insert(T key) {
         Node parent = nil;
         Node x = root;
@@ -98,17 +97,17 @@ public class RedBlackTree<T extends Comparable<T>> {
         while (z.parent.color == RED) {
             if (z.parent == z.parent.parent.left) {
                 Node uncle = z.parent.parent.right;
-                if (uncle.color == RED) {                 // випадок 1: дядько червоний – перефарбування
+                if (uncle.color == RED) {                 
                     z.parent.color = BLACK;
                     uncle.color = BLACK;
                     z.parent.parent.color = RED;
                     z = z.parent.parent;
                 } else {
-                    if (z == z.parent.right) {            // випадок 2: «коліно» – лівий поворот
+                    if (z == z.parent.right) {            
                         z = z.parent;
                         rotateLeft(z);
                     }
-                    z.parent.color = BLACK;               // випадок 3: правий поворот діда
+                    z.parent.color = BLACK;               
                     z.parent.parent.color = RED;
                     rotateRight(z.parent.parent);
                 }
@@ -133,8 +132,7 @@ public class RedBlackTree<T extends Comparable<T>> {
         root.color = BLACK;
     }
 
-    // ---------------------------------------------------------------- видалення
-    /** @return false, якщо елемента немає в дереві */
+    
     public boolean delete(T key) {
         Node z = find(key);
         if (z == nil) {
@@ -281,7 +279,7 @@ public class RedBlackTree<T extends Comparable<T>> {
         x.parent = y;
     }
 
-    // ---------------------------------------------------------------- обходи
+   
     public List<T> inOrder() {
         List<T> out = new ArrayList<>();
         inOrder(root, out);
@@ -324,7 +322,7 @@ public class RedBlackTree<T extends Comparable<T>> {
         }
     }
 
-    /** Обхід у ширину. */
+    
     public List<T> levelOrder() {
         List<T> out = new ArrayList<>();
         if (root == nil) {
@@ -353,8 +351,7 @@ public class RedBlackTree<T extends Comparable<T>> {
         return n == nil ? 0 : 1 + Math.max(height(n.left), height(n.right));
     }
 
-    // ---------------------------------------------------------------- відображення
-    /** Дерево, повернуте на 90°: правий підрядок угорі, корінь ліворуч. R – червоний, B – чорний. */
+
     public String display() {
         if (root == nil) {
             return "(дерево порожнє)";
@@ -375,8 +372,7 @@ public class RedBlackTree<T extends Comparable<T>> {
         }
     }
 
-    // ---------------------------------------------------------------- перевірка
-    /** Перевіряє властивості RB-дерева; повертає список порушень (порожній – усе гаразд). */
+
     public List<String> validate() {
         List<String> errors = new ArrayList<>();
         if (root.color != BLACK) {
@@ -404,7 +400,7 @@ public class RedBlackTree<T extends Comparable<T>> {
         return l + (n.color == BLACK ? 1 : 0);
     }
 
-    /** Чорна висота дерева (кількість чорних вузлів на шляху від кореня до листка). */
+
     public int blackHeight() {
         int h = 0;
         for (Node n = root; n != nil; n = n.left) {
