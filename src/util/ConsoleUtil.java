@@ -7,15 +7,14 @@ import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 
 /**
- * Налаштування кодування консолі. У Windows консоль зазвичай працює в cp866/cp1251, де немає
- * української «і», тому програма перемикає її в UTF-8 (аналог «chcp 65001») і виводить текст в UTF-8.
+ * Налаштування кодування консолі. 
  */
 public final class ConsoleUtil {
     private static Charset charset;
 
     private ConsoleUtil() { }
 
-    /** Кодування, яке використовують введення і виведення програми. */
+ 
     public static synchronized Charset charset() {
         if (charset == null) {
             charset = detect();
@@ -26,7 +25,7 @@ public final class ConsoleUtil {
     private static Charset detect() {
         String v = System.getProperty("stdout.encoding");
         if (v != null && v.toUpperCase().replace("-", "").equals("UTF8")) {
-            return StandardCharsets.UTF_8;                       // вже UTF-8 (або запуск через pipe)
+            return StandardCharsets.UTF_8;                     
         }
         if (System.getProperty("os.name", "").toLowerCase().contains("win")) {
             try {
@@ -35,7 +34,7 @@ public final class ConsoleUtil {
                     return StandardCharsets.UTF_8;
                 }
             } catch (Exception ignored) {
-                // не вдалося перемкнути - використаємо кодування, яке повідомила JVM
+                
             }
         }
         for (String key : new String[] {"stdout.encoding", "sun.stdout.encoding"}) {
@@ -44,14 +43,14 @@ public final class ConsoleUtil {
                 try {
                     return Charset.forName(e);
                 } catch (Exception ignored) {
-                    // наступний варіант
+                    
                 }
             }
         }
         return Charset.defaultCharset();
     }
 
-    /** Перевизначає System.out на потік із потрібним кодуванням. */
+  
     public static void setup() {
         System.setOut(new PrintStream(new FileOutputStream(FileDescriptor.out), true, charset()));
     }
